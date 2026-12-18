@@ -19,3 +19,5 @@
   .payslip { border: 0 !important; box-shadow: none !important; max-width: none; padding: 0; }
   @page { margin: 15mm; }
 }
+
+.pd-chart .recharts-legend-item { margin-right: var(--s-4) !important; }
