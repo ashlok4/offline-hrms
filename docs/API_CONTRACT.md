@@ -332,9 +332,22 @@ Reads other modules' data **directly from DB tables** (employees, attendance, le
 
 ---
 
+## 8. Clarifications (added after Phase 0; no shape changes)
+
+1. `POST /payslips/generate` for a single employee hired after the month end returns `422 NOT_EMPLOYED`. Bulk generation lists that employee in `skipped` with reason `NOT_EMPLOYED`.
+2. `dashboard.pending_leave_requests` counts all pending requests across all months (an action queue, not month-scoped).
+3. `payroll.missing` = active employees whose salary structure has `effective_from <= month end` and who have no payslip for the month.
+4. `attendance-trends` accepts at most 92 days inclusive (`to - from + 1 <= 92`); longer spans return `400`.
+5. `leave_summary.by_type` includes every active leave type (zero counts included), plus any inactive type that has requests.
+6. In `/dashboard/me`, `worked_minutes = floor((check_out - check_in)/60000)`, and `null` while the employee is still checked in.
+7. For payroll, an attendance row on a past weekday with no `check_in` counts as absent.
+8. Employees reach their own payslips via `GET /payslips?employee_id=<own employee id>` (own finalized only).
+9. Canonical client routes: `/attendance`, `/leave`, `/leave/approvals`, `/employees`, `/profile`, `/dashboard`, `/payroll`, `/payslips/:id`, `/outbox`, `/login`.
+
 ## Changes
 
 | # | Date | Change | Affects |
 |---|------|--------|---------|
 | 0 | 2026-12-18 | Initial contract (Phase 0). | all |
 | 1 | 2026-12-18 | Core implemented as specified (no shape changes). Clarifications: `authenticate` also rejects users whose employee is `inactive`; client treats only `401 UNAUTHENTICATED` as "session expired" (login/change-password `INVALID_CREDENTIALS` do not redirect); `/api/*` unknown route message includes method+path. | core, all |
+| 2 | 2026-12-18 | Added section 8 (payroll/dashboard clarifications 1-8, canonical client routes). No shape changes; payroll-dashboard already implements them. | payroll-dashboard, attendance-leave, employees |
