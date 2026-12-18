@@ -1,19 +1,25 @@
 import EmployeesPage from './EmployeesPage.jsx';
+import EmployeeFormPage from './EmployeeFormPage.jsx';
 import ProfilePage from './ProfilePage.jsx';
+import { DepartmentsPage, DesignationsPage } from './ReferenceDataPage.jsx';
 
 /**
  * Module descriptor consumed ONLY by client/src/core/registry.js.
- * routes: { path, Component, roles? }  (roles omitted = any authenticated user; no JSX in this file)
- * nav:    { label, to, roles?, manager?, order }  (manager:true => also shown to employees who have direct reports)
- * Add more routes (e.g. '/employees/:id') as you build; keep paths under your own prefix.
  */
 export default {
   routes: [
     { path: '/employees', Component: EmployeesPage, roles: ['Admin', 'HR'] },
+    { path: '/employees/new', Component: EmployeeFormPage, roles: ['Admin', 'HR'] },
+    { path: '/employees/departments', Component: DepartmentsPage, roles: ['Admin', 'HR'] },
+    { path: '/employees/designations', Component: DesignationsPage, roles: ['Admin', 'HR'] },
+    { path: '/employees/:id/edit', Component: EmployeeFormPage, roles: ['Admin', 'HR'] },
+    { path: '/employees/:id', Component: ProfilePage },
     { path: '/profile', Component: ProfilePage },
   ],
   nav: [
     { label: 'Employees', to: '/employees', roles: ['Admin', 'HR'], order: 20 },
+    { label: 'Departments', to: '/employees/departments', roles: ['Admin', 'HR'], order: 22 },
+    { label: 'Designations', to: '/employees/designations', roles: ['Admin', 'HR'], order: 23 },
     { label: 'My Profile', to: '/profile', order: 21 },
   ],
 };
