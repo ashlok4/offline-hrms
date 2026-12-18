@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, useApi, useAuth, Loading, EmptyState, ErrorState, Pagination } from '../core/index.js';
+import { api, useApi, useAuth, Icon, Loading, EmptyState, ErrorState, Pagination } from '../core/index.js';
 import { Money, StatusPill } from './util.jsx';
 import './payroll.css';
 
@@ -12,16 +12,16 @@ export default function MyPayslipsPage() {
     () => api.get('/payroll-dashboard/payslips', { query: { employee_id: user.employee_id, page, pageSize: 20 } }), [page]);
   return (
     <div>
-      <h1>My payslips</h1>
+      <div className="page-header"><div><h1 className="page-title">My payslips</h1><p className="page-subtitle">Your monthly earnings statements</p></div></div>
       {loading ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : data.data.length === 0 ? (
-        <EmptyState title="No payslips yet" message="Finalized payslips will appear here." />
+        <EmptyState icon="receipt" title="No payslips yet" message="Finalized payslips will appear here." />
       ) : (
         <>
-          <table>
+          <div className="card card-flush"><div className="table-wrap"><table className="table">
             <thead><tr><th>Month</th><th className="num">Net pay</th><th>Status</th><th /></tr></thead>
             <tbody>{data.data.map((p) => (
-              <tr key={p.id}><td>{p.month}</td><td className="num"><Money v={p.net_pay} /></td><td><StatusPill status={p.status} /></td><td><Link to={`/payslips/${p.id}`}>View / print</Link></td></tr>))}</tbody>
-          </table>
+              <tr key={p.id}><td>{p.month}</td><td className="num"><Money v={p.net_pay} /></td><td><StatusPill status={p.status} /></td><td><div className="row-actions"><Link className="btn btn-ghost btn-sm" to={`/payslips/${p.id}`}><Icon name="file" size={14} />View / print</Link></div></td></tr>))}</tbody>
+          </table></div></div>
           <Pagination meta={data.meta} onPage={setPage} />
         </>
       )}

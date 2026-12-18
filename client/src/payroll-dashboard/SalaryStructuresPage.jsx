@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, useApi, Loading, EmptyState, ErrorState, Pagination, formatDate } from '../core/index.js';
+import { api, useApi, Icon, Loading, EmptyState, ErrorState, Pagination, formatDate } from '../core/index.js';
 import { Money, errMsg, toMinor, fromMinor } from './util.jsx';
-import './payroll.css';
 
 const blank = { employee_id: '', basic: '', allowances: '0', fixed_deductions: '0', effective_from: '' };
 
@@ -28,24 +27,24 @@ function StructureForm({ editing, employees, onDone, onCancel }) {
     } catch (x) { setErr(errMsg(x)); } finally { setBusy(false); }
   };
   return (
-    <form className="card" onSubmit={submit} style={{ marginBottom: '1rem' }}>
-      <h2 style={{ fontSize: '1rem', marginTop: 0 }}>{editing ? `Edit structure — ${editing.employee_name}` : 'New salary structure'}</h2>
+    <form className="card mb-4" onSubmit={submit}>
+      <div className="card-header"><h2>{editing ? `Edit structure — ${editing.employee_name}` : 'New salary structure'}</h2></div>
       <div className="form-grid">
         {!editing && (
-          <label>Employee
-            <select value={f.employee_id} onChange={set('employee_id')} required>
+          <div className="field"><label className="field-label" htmlFor="ss-emp">Employee</label>
+            <select id="ss-emp" className="select" value={f.employee_id} onChange={set('employee_id')} required>
               <option value="">Select…</option>
               {employees.map((e) => <option key={e.id} value={e.id}>{e.full_name} ({e.employee_code})</option>)}
             </select>
-          </label>)}
-        <label>Basic (monthly)<input inputMode="decimal" value={f.basic} onChange={set('basic')} required /></label>
-        <label>Allowances<input inputMode="decimal" value={f.allowances} onChange={set('allowances')} /></label>
-        <label>Fixed deductions<input inputMode="decimal" value={f.fixed_deductions} onChange={set('fixed_deductions')} /></label>
-        <label>Effective from<input type="date" value={f.effective_from} onChange={set('effective_from')} required /></label>
+          </div>)}
+        <div className="field"><label className="field-label" htmlFor="ss-basic">Basic (monthly)</label><input id="ss-basic" className="input" inputMode="decimal" value={f.basic} onChange={set('basic')} required /></div>
+        <div className="field"><label className="field-label" htmlFor="ss-allow">Allowances</label><input id="ss-allow" className="input" inputMode="decimal" value={f.allowances} onChange={set('allowances')} /></div>
+        <div className="field"><label className="field-label" htmlFor="ss-ded">Fixed deductions</label><input id="ss-ded" className="input" inputMode="decimal" value={f.fixed_deductions} onChange={set('fixed_deductions')} /></div>
+        <div className="field"><label className="field-label" htmlFor="ss-eff">Effective from</label><input id="ss-eff" className="input" type="date" value={f.effective_from} onChange={set('effective_from')} required /></div>
       </div>
-      {err && <p className="form-error" role="alert">{err}</p>}
-      <button type="submit" disabled={busy}>{editing ? 'Save' : 'Create'}</button> <button type="button" onClick={onCancel}>Cancel</button>
-      <p className="muted">Changes do not alter payslips that were already generated; regenerate drafts to pick them up.</p>
+      {err && <div className="alert alert-error mt-4" role="alert"><Icon name="alert" /><div className="alert-body">{err}</div></div>}
+      <p className="field-hint mt-4">Changes do not alter payslips that were already generated; regenerate drafts to pick them up.</p>
+      <div className="form-actions"><button type="button" className="btn btn-secondary" onClick={onCancel}>Cancel</button><button type="submit" className="btn btn-primary" disabled={busy}>{editing ? 'Save' : 'Create'}</button></div>
     </form>
   );
 }
@@ -59,25 +58,29 @@ export default function SalaryStructuresPage() {
 
   return (
     <div>
-      <h1>Salary structures</h1>
-      <div className="pd-tabs"><Link to="/payroll"><button type="button">← Payslips</button></Link></div>
+      <div className="page-header">
+        <div><h1 className="page-title">Salary structures</h1><p className="page-subtitle">Monthly pay components per employee</p></div>
+        <div className="page-actions">
+          <Link className="btn btn-secondary" to="/payroll">← Payslips</Link>
+          <button type="button" className="btn btn-primary" onClick={() => setForm('new')}><Icon name="plus" size={16} />Add structure</button>
+        </div>
+      </div>
       <div className="toolbar">
-        <label>Search <input value={q} placeholder="Name or code" onChange={(e) => { setQ(e.target.value); setPage(1); }} /></label>
-        <button type="button" className="primary" onClick={() => setForm('new')}>Add structure</button>
+        <label className="search"><Icon name="search" size={16} /><input className="input" value={q} placeholder="Name or code" aria-label="Search" onChange={(e) => { setQ(e.target.value); setPage(1); }} /></label>
       </div>
       {form && <StructureForm key={form === 'new' ? 'new' : form.id} editing={form === 'new' ? null : form} employees={emps.data?.data || []}
         onDone={() => { setForm(null); reload(); }} onCancel={() => setForm(null)} />}
       {loading ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : data.data.length === 0 ? (
-        <EmptyState title="No salary structures" message="Add one so payslips can be generated." />
+        <EmptyState icon="wallet" title="No salary structures" message="Add one so payslips can be generated." />
       ) : (
         <>
-          <table>
+          <div className="card card-flush"><div className="table-wrap"><table className="table">
             <thead><tr><th>Employee</th><th>Effective from</th><th className="num">Basic</th><th className="num">Allowances</th><th className="num">Fixed deductions</th><th /></tr></thead>
             <tbody>{data.data.map((s) => (
               <tr key={s.id}><td>{s.employee_name}</td><td>{formatDate(s.effective_from)}</td>
                 <td className="num"><Money v={s.basic} /></td><td className="num"><Money v={s.allowances} /></td><td className="num"><Money v={s.fixed_deductions} /></td>
-                <td><button type="button" onClick={() => setForm(s)}>Edit</button></td></tr>))}</tbody>
-          </table>
+                <td><div className="row-actions"><button type="button" className="btn btn-ghost btn-sm" onClick={() => setForm(s)}><Icon name="edit" size={14} />Edit</button></div></td></tr>))}</tbody>
+          </table></div></div>
           <Pagination meta={data.meta} onPage={setPage} />
         </>
       )}

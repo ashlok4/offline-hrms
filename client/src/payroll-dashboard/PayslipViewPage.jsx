@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, useApi, Loading, ErrorState, formatDateTime, useAuth } from '../core/index.js';
+import { api, useApi, Icon, Loading, ErrorState, formatDateTime, useAuth } from '../core/index.js';
 import { Money, StatusPill } from './util.jsx';
 import './payroll.css';
 
@@ -14,19 +14,22 @@ export default function PayslipViewPage() {
   const gross = p.basic + p.allowances;
   return (
     <div>
-      <div className="toolbar pd-print-hide">
-        <Link to={hasRole('Admin', 'HR') ? '/payroll' : '/payslips'}>← Back</Link>
-        <button type="button" className="primary" onClick={() => window.print()}>Print</button>
+      <div className="page-header no-print">
+        <div><h1 className="page-title">Payslip</h1><p className="page-subtitle">{p.month}</p></div>
+        <div className="page-actions">
+          <Link className="btn btn-secondary" to={hasRole('Admin', 'HR') ? '/payroll' : '/payslips'}>← Back</Link>
+          <button type="button" className="btn btn-primary" onClick={() => window.print()}><Icon name="print" size={16} />Print</button>
+        </div>
       </div>
-      <article className="payslip" aria-label={`Payslip ${p.month}`}>
-        <header><div><strong>Payslip</strong><div className="muted">{p.month}</div></div><StatusPill status={p.status} /></header>
+      <article className="card payslip" aria-label={`Payslip ${p.month}`}>
+        <header className="payslip-head"><div><strong>Payslip</strong><div className="muted">{p.month}</div></div><StatusPill status={p.status} /></header>
         <dl>
           <div><dt>Employee</dt><dd>{p.employee_name}</dd></div>
           <div><dt>Employee code</dt><dd>{p.employee_code}</dd></div>
           <div><dt>Department</dt><dd>{p.department_name || '—'}</dd></div>
           <div><dt>Designation</dt><dd>{p.designation_title || '—'}</dd></div>
         </dl>
-        <table>
+        <table className="table">
           <thead><tr><th>Earnings / deductions</th><th className="num">Amount</th></tr></thead>
           <tbody>
             <tr><td>Basic</td><td className="num"><Money v={p.basic} /></td></tr>
@@ -37,7 +40,7 @@ export default function PayslipViewPage() {
           </tbody>
           <tfoot><tr><th>Net pay</th><td className="num"><Money v={p.net_pay} /></td></tr></tfoot>
         </table>
-        <p className="muted">Daily rate <Money v={p.daily_rate} /> · Working days {p.working_days}<br />
+        <p className="muted payslip-foot">Daily rate <Money v={p.daily_rate} /> · Working days {p.working_days}<br />
           Generated {formatDateTime(p.generated_at)}{p.finalized_at && <> · Finalized {formatDateTime(p.finalized_at)}</>}</p>
       </article>
     </div>

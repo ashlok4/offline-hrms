@@ -13,10 +13,10 @@ export const routes = [
 ];
 
 export const nav = [
-  { label: 'Dashboard', to: '/dashboard', order: 10 },
-  { label: 'Payroll', to: '/payroll', roles: ['Admin', 'HR'], order: 40 },
-  { label: 'Salary Structures', to: '/payroll/salary-structures', roles: ['Admin', 'HR'], order: 41 },
-  { label: 'My Payslips', to: '/payslips', order: 42 },
+  { label: 'Dashboard', to: '/dashboard', icon: 'home', order: 10 },
+  { label: 'Payroll', to: '/payroll', icon: 'wallet', roles: ['Admin', 'HR'], order: 40 },
+  { label: 'Salary Structures', to: '/payroll/salary-structures', icon: 'briefcase', roles: ['Admin', 'HR'], order: 41 },
+  { label: 'My Payslips', to: '/payslips', icon: 'receipt', order: 42 },
 ];
 
 // registry.js imports the default export; named exports satisfy the contract wording too.

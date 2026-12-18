@@ -1,24 +1,21 @@
-.pd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.75rem; margin-bottom:1rem; }
-.pd-stat .pd-num { font-size:1.6rem; font-weight:700; }
-.pd-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1rem; }
-.pd-chart { height:280px; }
-.pd-chart h2, .pd-section h2 { font-size:1rem; margin:0 0 .5rem; }
-.pd-tabs { display:flex; gap:.5rem; margin-bottom:.75rem; }
-.num { text-align:right; font-variant-numeric:tabular-nums; }
-.pill { display:inline-block; padding:.05rem .5rem; border-radius:999px; font-size:.8rem; background:#eef2ff; color:var(--brand); }
-.pill.finalized { background:#ecfdf3; color:var(--ok); }
-.pill.draft { background:#fffaeb; color:#b54708; }
-.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.5rem .75rem; align-items:end; }
-.form-error { color:var(--danger); margin:.25rem 0 .5rem; }
-.payslip { max-width:720px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.5rem; }
-.payslip header { display:flex; justify-content:space-between; border-bottom:2px solid var(--fg); padding-bottom:.5rem; margin-bottom:1rem; }
-.payslip dl { display:grid; grid-template-columns:1fr 1fr; gap:.25rem 1rem; margin:0 0 1rem; }
-.payslip dt { color:var(--muted); font-size:.85rem; }
-.payslip dd { margin:0 0 .4rem; }
-.payslip tfoot th, .payslip tfoot td { border-top:2px solid var(--fg); font-weight:700; }
+/* Payroll module — only what core classes don't cover; all values from design-system tokens. */
+.stat-link { color: inherit; text-decoration: none; }
+.stat-link:hover { color: var(--accent); }
+.pd-chart { height: 320px; display: flex; flex-direction: column; }
+.pd-chart > .recharts-responsive-container { flex: 1; min-height: 0; }
+.pd-chart-wide { grid-column: 1 / -1; height: 360px; }
+.recharts-wrapper, .recharts-surface { outline: none; }
+
+/* Payslip document */
+.payslip { max-width: 720px; padding: var(--s-8); border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+.payslip-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: var(--s-4); margin-bottom: var(--s-5); border-bottom: 1px solid var(--line-strong); font-size: var(--fs-title3); }
+.payslip-head .muted { font-size: var(--fs-footnote); }
+.payslip dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-6); margin: 0 0 var(--s-6); }
+.payslip dt { color: var(--muted); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: .04em; }
+.payslip dd { margin: 2px 0 0; font-size: var(--fs-callout); font-weight: 500; }
+.payslip tfoot th, .payslip tfoot td { border-top: 2px solid var(--fg); font-size: var(--fs-title3); font-weight: 600; }
+.payslip-foot { margin: var(--s-5) 0 0; font-size: var(--fs-footnote); }
 @media print {
-  .pd-print-hide { display:none !important; }
-  .payslip { border:0; box-shadow:none; max-width:none; padding:0; }
-  .app-shell { display:block; }
-  @page { margin:15mm; }
+  .payslip { border: 0 !important; box-shadow: none !important; max-width: none; padding: 0; }
+  @page { margin: 15mm; }
 }
