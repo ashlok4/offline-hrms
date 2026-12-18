@@ -1,0 +1,14 @@
+.env
+db/hrms.db
+db/hrms.db-wal
+db/hrms.db-shm
+db/*.db
+uploads/*
+!uploads/.gitkeep
+node_modules/
+dist/
+client/dist/
+*.log
+.DS_Store
+coverage/
+node_modules
