@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { api, useApi, useAuth, Loading, EmptyState, ErrorState, Pagination, formatDate } from '../core/index.js';
-import { Pill, LeaveTabs, errText } from './shared.jsx';
+import { api, useApi, useAuth, Loading, EmptyState, ErrorState, Pagination, Icon, formatDate } from '../core/index.js';
+import { Pill, LeaveTabs, ErrorAlert, Segmented, STATUS_OPTIONS, errText } from './shared.jsx';
 
 export default function ApprovalsPage() {
   const { user, hasRole } = useAuth();
@@ -26,53 +26,49 @@ export default function ApprovalsPage() {
 
   return (
     <div>
-      <h1>Leave approvals</h1>
-      <LeaveTabs user={user} />
-      <div className="al-row">
-        {privileged && (
-          <label>Scope
-            <select value={scope} onChange={(e) => { setScope(e.target.value); setPage(1); }}>
-              <option value="all">All employees</option><option value="team">My team</option>
-            </select>
-          </label>
-        )}
-        <label>Status
-          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
-            <option value="">All</option>
-            {['pending', 'approved', 'rejected', 'cancelled'].map((s) => <option key={s}>{s}</option>)}
-          </select>
-        </label>
+      <div className="page-header">
+        <div><h1 className="page-title">Leave approvals</h1><p className="page-subtitle">Review and decide on leave requests</p></div>
       </div>
-      {err && <p className="al-form-error" role="alert">{err}</p>}
+      <LeaveTabs user={user} />
+      <div className="toolbar">
+        {privileged && (
+          <Segmented label="Scope" value={scope} options={[['all', 'All employees'], ['team', 'My team']]} onChange={(v) => { setScope(v); setPage(1); }} />
+        )}
+        <span className="toolbar-spacer" />
+        <Segmented label="Status" value={status} options={STATUS_OPTIONS} onChange={(v) => { setStatus(v); setPage(1); }} />
+      </div>
+      <ErrorAlert>{err}</ErrorAlert>
       {loading && !data ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : !data?.data.length ? (
-        <EmptyState title="Nothing to review" message="No leave requests match these filters." />
+        <EmptyState icon="check-circle" title="Nothing to review" message="No leave requests match these filters." />
       ) : (
         <>
-          <div className="al-scroll">
-            <table>
-              <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
-              <tbody>
-                {data.data.map((r) => {
-                  const mine = r.employee_id === user.employee_id;
-                  return (
-                    <tr key={r.id}>
-                      <td>{r.employee_name}</td><td>{r.leave_type_name}</td><td>{formatDate(r.start_date)}</td><td>{formatDate(r.end_date)}</td>
-                      <td>{r.days}</td><td>{r.reason || '—'}</td><td><Pill value={r.status} /></td>
-                      <td>
-                        {r.status !== 'pending' ? (r.comment || '—') : mine ? <em>Cannot decide own request</em> : (
-                          <div className="al-actions">
-                            <input placeholder="Comment (required to reject)" maxLength={500} aria-label={`Comment for request ${r.id}`}
-                              value={note[r.id] || ''} onChange={(e) => setNote({ ...note, [r.id]: e.target.value })} />
-                            <button type="button" disabled={busyId === r.id} onClick={() => decide(r, 'approved')}>Approve</button>
-                            <button type="button" disabled={busyId === r.id} onClick={() => decide(r, 'rejected')}>Reject</button>
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="card card-flush">
+            <div className="table-wrap">
+              <table className="table">
+                <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th className="num">Days</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
+                <tbody>
+                  {data.data.map((r) => {
+                    const mine = r.employee_id === user.employee_id;
+                    return (
+                      <tr key={r.id}>
+                        <td>{r.employee_name}</td><td>{r.leave_type_name}</td><td>{formatDate(r.start_date)}</td><td>{formatDate(r.end_date)}</td>
+                        <td className="num">{r.days}</td><td>{r.reason || '—'}</td><td><Pill value={r.status} /></td>
+                        <td>
+                          {r.status !== 'pending' ? (r.comment || '—') : mine ? <span className="muted">Cannot decide own request</span> : (
+                            <div className="row row-sm">
+                              <input className="input al-note" placeholder="Comment (required to reject)" maxLength={500} aria-label={`Comment for request ${r.id}`}
+                                value={note[r.id] || ''} onChange={(e) => setNote({ ...note, [r.id]: e.target.value })} />
+                              <button type="button" className="btn btn-primary btn-sm" disabled={busyId === r.id} onClick={() => decide(r, 'approved')}><Icon name="check" size={14} />Approve</button>
+                              <button type="button" className="btn btn-danger btn-sm" disabled={busyId === r.id} onClick={() => decide(r, 'rejected')}><Icon name="x" size={14} />Reject</button>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
           <Pagination meta={data.meta} onPage={setPage} />
         </>
