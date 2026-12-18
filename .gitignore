@@ -12,3 +12,8 @@ client/dist/
 .DS_Store
 coverage/
 node_modules
+
+# local agent tooling (installed skills)
+.agents/
+.claude/
+skills-lock.json
