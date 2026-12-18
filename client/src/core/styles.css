@@ -244,7 +244,7 @@ label.check, .check { flex-direction: row; align-items: center; gap: 8px; margin
 .stat-delta.up { color: var(--green); }
 .stat-delta.down { color: var(--red); }
 .chart-card { background: var(--surface); border: 1px solid var(--glass-border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: var(--s-5); min-width: 0; }
-.chart-card svg { display: block; width: 100%; height: auto; }
+.chart-card .recharts-wrapper > .recharts-surface { display: block; width: 100%; height: auto; }
 .chart-card .card-header { margin-bottom: var(--s-3); }
 
 /* ---------- Tables ---------- */

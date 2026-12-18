@@ -20,6 +20,4 @@
   @page { margin: 15mm; }
 }
 
-/* Core's `.chart-card svg { width:100%; height:auto }` also hits Recharts' legend icons; keep them small. */
-.pd-chart .recharts-legend-wrapper svg { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle; }
 .pd-chart .recharts-legend-item { margin-right: var(--s-4) !important; }
