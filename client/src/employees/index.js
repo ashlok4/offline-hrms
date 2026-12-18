@@ -17,9 +17,9 @@ export default {
     { path: '/profile', Component: ProfilePage },
   ],
   nav: [
-    { label: 'Employees', to: '/employees', roles: ['Admin', 'HR'], order: 20 },
-    { label: 'Departments', to: '/employees/departments', roles: ['Admin', 'HR'], order: 22 },
-    { label: 'Designations', to: '/employees/designations', roles: ['Admin', 'HR'], order: 23 },
-    { label: 'My Profile', to: '/profile', order: 21 },
+    { label: 'Employees', to: '/employees', icon: 'users', roles: ['Admin', 'HR'], order: 20 },
+    { label: 'Departments', to: '/employees/departments', icon: 'building', roles: ['Admin', 'HR'], order: 22 },
+    { label: 'Designations', to: '/employees/designations', icon: 'badge', roles: ['Admin', 'HR'], order: 23 },
+    { label: 'My Profile', to: '/profile', icon: 'user', order: 21 },
   ],
 };
