@@ -50,7 +50,7 @@ npm run check:offline    # static scan: fails on non-local URLs, CDN/remote font
 
 ## Demo logins (dummy credentials)
 
-> These accounts and passwords exist **only in the generated demo data**. They are dummy values for local evaluation – change or deactivate them (Admin → users) before using the system for anything real. All e-mail addresses use the reserved `.test` domain and are not real.
+> These accounts and passwords exist **only in the generated demo data**. They are dummy values for local evaluation – change or deactivate them (Admin-only `/api/v1/users` API; the UI has no user-management page) before using the system for anything real. All e-mail addresses use the reserved `.test` domain and are not real.
 
 | Role | Email | Password | Notes |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Seed contents: 1 Admin, 1 HR, 25 further employees (27 total, 2 inactive) in 5 d
 
 ## Features
 
-- **Authentication & roles** – JWT (8 h), bcrypt (cost ≥ 10), login rate limiting, logout revokes the token, change password; Admin-only user & role management.
+- **Authentication & roles** – JWT (8 h), bcrypt (cost ≥ 10), login rate limiting, logout revokes the token, change password; Admin-only user & role management (API: `/api/v1/users`).
 - **Employees** – directory with search, filters, sorting and pagination; create/edit/soft-delete (deactivate); departments and designations; profile page where employees edit only their own phone/address and photo.
 - **Photos** – local upload to `uploads/` (JPEG/PNG/WebP, ≤ 2 MB, verified by file signature, random file names, served only to authenticated users).
 - **Attendance** – one record per employee per day, check-in / check-out (no duplicates, no out-of-order), derived status (present, half-day, absent, on-leave, weekend), monthly view.
