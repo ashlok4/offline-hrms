@@ -11,8 +11,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SELF = path.relative(ROOT, fileURLToPath(import.meta.url));
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'uploads', '.vite', '.claude']);
-const SKIP_FILES = new Set(['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', '.env', '.DS_Store']);
+// .agents/ and .claude/ hold agent tooling/skill docs (not app source, never shipped or fetched at runtime); skills-lock.json is their lockfile.
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'uploads', '.vite', '.claude', '.agents']);
+const SKIP_FILES = new Set(['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'skills-lock.json', '.env', '.DS_Store']);
 const TEXT_EXT = new Set(['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.css', '.scss', '.html', '.htm', '.json', '.md', '.sql', '.svg', '.yml', '.yaml', '.txt', '.example', '.env']);
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
