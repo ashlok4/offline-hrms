@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
+import Icon from '../components/Icon.jsx';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -23,11 +24,13 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form className="card login-card" onSubmit={submit}>
-        <h1>HRMS Sign in</h1>
-        {error && <div className="state state-error" role="alert">{error}</div>}
-        <label>Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-        <button type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <span className="brand-mark brand-mark-lg" aria-hidden="true"><Icon name="users" size={26} /></span>
+        <h1 className="login-title">Sign in to HRMS</h1>
+        <p className="muted login-sub">Use your work account to continue.</p>
+        {error && <div className="alert alert-error" role="alert"><Icon name="alert" size={18} /><div className="alert-body">{error}</div></div>}
+        <div className="field"><label className="field-label" htmlFor="login-email">Email</label><input id="login-email" className="input" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+        <div className="field"><label className="field-label" htmlFor="login-password">Password</label><input id="login-password" className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+        <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
     </div>
   );

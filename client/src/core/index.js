@@ -4,4 +4,5 @@ export { useAuth } from './auth/AuthContext.jsx';
 export { useApi } from './hooks.js';
 export { Loading, EmptyState, ErrorState, Pagination } from './components/states.jsx';
 export { default as AuthedImage } from './components/AuthedImage.jsx';
+export { default as Icon, ICON_NAMES } from './components/Icon.jsx';
 export { formatMoney, formatDate, formatDateTime, useConfig } from './format.js';

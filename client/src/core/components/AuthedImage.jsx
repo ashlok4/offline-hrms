@@ -13,6 +13,6 @@ export default function AuthedImage({ src, alt = '', fallback = null, ...rest })
     return () => { revoked = true; if (obj) URL.revokeObjectURL(obj); };
   }, [src]);
   if (!src || failed) return fallback;
-  if (!url) return <span className="img-placeholder" aria-hidden="true" />;
+  if (!url) return <span className="img-placeholder skeleton" aria-hidden="true" />;
   return <img src={url} alt={alt} {...rest} />;
 }

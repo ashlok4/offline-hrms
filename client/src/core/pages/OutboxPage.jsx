@@ -4,6 +4,7 @@ import { useApi } from '../hooks.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { Loading, EmptyState, ErrorState, Pagination } from '../components/states.jsx';
 import { formatDateTime } from '../format.js';
+import Icon from '../components/Icon.jsx';
 
 export default function OutboxPage() {
   const { hasRole } = useAuth();
@@ -22,22 +23,28 @@ export default function OutboxPage() {
 
   return (
     <div>
-      <h1>Notices</h1>
-      <p className="muted">In-app notices only — no email is ever sent.</p>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Notices</h1>
+          <p className="page-subtitle">In-app notices only — no email is ever sent.</p>
+        </div>
+        <div className="page-actions">
+          <button type="button" className="btn btn-secondary" onClick={markAll}><Icon name="check" size={16} />Mark all read</button>
+        </div>
+      </div>
       <div className="toolbar">
         {canSeeAll && (
-          <select value={scope} onChange={(e) => { setScope(e.target.value); setPage(1); }} aria-label="Scope">
+          <select className="select" value={scope} onChange={(e) => { setScope(e.target.value); setPage(1); }} aria-label="Scope">
             <option value="mine">My notices</option>
             <option value="all">All users</option>
           </select>
         )}
-        <label><input type="checkbox" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1); }} /> Unread only</label>
-        <button type="button" onClick={markAll}>Mark all read</button>
+        <label className="check"><input type="checkbox" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1); }} /> Unread only</label>
       </div>
       {actionError && <ErrorState error={{ message: actionError }} />}
       {loading && <Loading />}
       {error && <ErrorState error={error} onRetry={reload} />}
-      {data && data.data.length === 0 && <EmptyState title="No notices" message="You're all caught up." />}
+      {data && data.data.length === 0 && <EmptyState title="No notices" message="You're all caught up." icon="bell" />}
       {data && data.data.length > 0 && (
         <>
           <ul className="notice-list">
@@ -49,7 +56,7 @@ export default function OutboxPage() {
                 </div>
                 {scope === 'all' && <div className="muted">To: {n.recipient_name} ({n.recipient_email})</div>}
                 <p>{n.body}</p>
-                {!n.read_at && scope === 'mine' && <button type="button" onClick={() => mark(n.id)}>Mark read</button>}
+                {!n.read_at && scope === 'mine' && <button type="button" className="btn btn-secondary btn-sm" onClick={() => mark(n.id)}>Mark read</button>}
               </li>
             ))}
           </ul>
