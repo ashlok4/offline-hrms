@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { api, useApi, Loading, EmptyState, ErrorState, Pagination, Icon } from '../core/index.js';
+import { api, useApi, Loading, EmptyState, ErrorState, Pagination, Icon, Dialog } from '../core/index.js';
 
 import './employees.css';
 
@@ -88,18 +88,14 @@ function ReferenceDataPage({ title, path, labelKey, labelName, singular }) {
           <Pagination meta={list.data.meta} onPage={setPage} />
         </>
       )}
-      {toDelete && (
-        <div className="modal-backdrop">
-          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="rd-del-title">
-            <h2 className="dialog-title" id="rd-del-title">Delete {singular}?</h2>
-            <p className="muted">&ldquo;{toDelete[labelKey]}&rdquo; will be removed. This cannot be undone.</p>
-            <div className="dialog-actions">
-              <button type="button" className="btn btn-secondary" onClick={() => setToDelete(null)}>Cancel</button>
-              <button type="button" className="btn btn-danger" onClick={() => remove(toDelete)}>Delete</button>
-            </div>
-          </div>
+      <Dialog open={!!toDelete} onClose={() => setToDelete(null)} labelledBy="rd-del-title">
+        <h2 className="dialog-title" id="rd-del-title">Delete {singular}?</h2>
+        {toDelete && <p className="muted">&ldquo;{toDelete[labelKey]}&rdquo; will be removed. This cannot be undone.</p>}
+        <div className="dialog-actions">
+          <button type="button" className="btn btn-secondary" onClick={() => setToDelete(null)}>Cancel</button>
+          <button type="button" className="btn btn-danger" onClick={() => toDelete && remove(toDelete)}>Delete</button>
         </div>
-      )}
+      </Dialog>
     </div>
   );
 }

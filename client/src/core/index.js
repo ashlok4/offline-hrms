@@ -6,3 +6,4 @@ export { Loading, EmptyState, ErrorState, Pagination } from './components/states
 export { default as AuthedImage } from './components/AuthedImage.jsx';
 export { default as Icon, ICON_NAMES } from './components/Icon.jsx';
 export { formatMoney, formatDate, formatDateTime, useConfig } from './format.js';
+export { default as Dialog } from './components/Dialog.jsx';

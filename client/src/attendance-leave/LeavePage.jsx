@@ -137,18 +137,16 @@ function MyRequests({ refreshKey, onChanged }) {
           <Pagination meta={data.meta} onPage={setPage} />
         </>
       )}
-      {target && (
-        <Modal title="Cancel this request?" titleId="cancel-title" onClose={close} actions={<>
+      <Modal open={!!target} title="Cancel this request?" titleId="cancel-title" onClose={close} actions={<>
           <button type="button" className="btn btn-secondary" onClick={close}>Keep request</button>
           <button type="button" className="btn btn-danger" disabled={busy} onClick={cancel}>Cancel request</button>
         </>}>
-          <p className="muted mb-4">{target.leave_type_name}, {formatDate(target.start_date)} – {formatDate(target.end_date)}</p>
+          {target && <p className="muted mb-4">{target.leave_type_name}, {formatDate(target.start_date)} – {formatDate(target.end_date)}</p>}
           <div className="field">
             <label className="field-label" htmlFor="cancel-comment">Reason (optional)</label>
             <textarea id="cancel-comment" className="textarea" maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
           </div>
         </Modal>
-      )}
     </div>
   );
 }

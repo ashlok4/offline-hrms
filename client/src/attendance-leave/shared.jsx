@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { Dialog } from '../core/index.js';
 import './al.css';
 
 const TONE = {
@@ -40,16 +41,13 @@ export function Segmented({ value, onChange, options, label }) {
 
 export const STATUS_OPTIONS = [['', 'All'], ['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['cancelled', 'Cancelled']];
 
-export function Modal({ title, titleId, children, actions, onClose }) {
+export function Modal({ open = true, title, titleId, children, actions, onClose }) {
   return (
-    <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
-      <div className="dialog" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-        <h2 className="dialog-title" id={titleId}>{title}</h2>
-        {children}
-        <div className="dialog-actions">{actions}</div>
-      </div>
-    </div>
+    <Dialog open={open} onClose={onClose} labelledBy={titleId}>
+      <h2 className="dialog-title" id={titleId}>{title}</h2>
+      {children}
+      <div className="dialog-actions">{actions}</div>
+    </Dialog>
   );
 }
 

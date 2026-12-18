@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, useApi, useAuth, Loading, ErrorState, Icon } from '../core/index.js';
+import { api, useApi, useAuth, Loading, ErrorState, Icon, Dialog } from '../core/index.js';
 import { Avatar, StatusBadge, FieldError } from './common.jsx';
 import { formatDate } from '../core/index.js';
 import './employees.css';
@@ -108,18 +108,14 @@ export default function ProfilePage() {
           {isStaff && e.status === 'active' && !isOwn && <button type="button" className="btn btn-danger" disabled={busy} onClick={() => setConfirmDeactivate(true)}>Deactivate</button>}
         </div>
       </div>
-      {confirmDeactivate && (
-        <div className="modal-backdrop">
-          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="deact-title">
-            <h2 className="dialog-title" id="deact-title">Deactivate {e.full_name}?</h2>
-            <p className="muted">Their login will be disabled.</p>
-            <div className="dialog-actions">
-              <button type="button" className="btn btn-secondary" onClick={() => setConfirmDeactivate(false)}>Cancel</button>
-              <button type="button" className="btn btn-danger" onClick={deactivate}>Deactivate</button>
-            </div>
-          </div>
+      <Dialog open={confirmDeactivate} onClose={() => setConfirmDeactivate(false)} labelledBy="deact-title">
+        <h2 className="dialog-title" id="deact-title">Deactivate {e.full_name}?</h2>
+        <p className="muted">Their login will be disabled.</p>
+        <div className="dialog-actions">
+          <button type="button" className="btn btn-secondary" onClick={() => setConfirmDeactivate(false)}>Cancel</button>
+          <button type="button" className="btn btn-danger" onClick={deactivate}>Deactivate</button>
         </div>
-      )}
+      </Dialog>
     </div>
   );
 }
