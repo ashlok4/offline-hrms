@@ -337,3 +337,4 @@ Reads other modules' data **directly from DB tables** (employees, attendance, le
 | # | Date | Change | Affects |
 |---|------|--------|---------|
 | 0 | 2026-12-18 | Initial contract (Phase 0). | all |
+| 1 | 2026-12-18 | Core implemented as specified (no shape changes). Clarifications: `authenticate` also rejects users whose employee is `inactive`; client treats only `401 UNAUTHENTICATED` as "session expired" (login/change-password `INVALID_CREDENTIALS` do not redirect); `/api/*` unknown route message includes method+path. | core, all |
